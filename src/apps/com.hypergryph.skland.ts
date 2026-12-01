@@ -135,15 +135,18 @@ export default defineGkdApp({
           versionCode: { minimum: 200000000 },
           fastQuery: false,
           matches: [
-            '@View < View <4 View < View < View < [vid="bottomNavCompose"]',
+            '[text="消息"][visibleToUser=true]', // 会匹配到首页，进行排除
             '@View[childCount=5] > TextView + View',
           ],
+          snapshotUrls: ['https://i.gkd.li/i/35658133'],
+          excludeSnapshotUrls: ['https://i.gkd.li/i/35658203'],
         },
         {
           key: 4,
           preKeys: [3],
           name: '返回消息列表V2',
           matches: '@View < View < View < ComposeView < [vid="nav_host_fragment"]',
+          snapshotUrls: ['https://i.gkd.li/i/35658346'],
         },
       ],
     },
