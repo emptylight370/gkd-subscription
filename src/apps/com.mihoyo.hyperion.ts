@@ -39,21 +39,18 @@ export default defineGkdApp({
           name: '关闭签到成功弹窗',
           key: 2,
           actionCdKey: 2,
-          matches: '@TextView - View > View + View > TextView[text*="签到成功"]',
+          anyMatches: [
+            '@TextView - View > View + View > TextView[text*="签到成功"]',
+            '@View - View > View + View > TextView[text*="签到成功"]',
+          ],
           snapshotUrls: [
             'https://i.gkd.li/i/17601273',
             'https://i.gkd.li/i/17601340',
             'https://i.gkd.li/i/17611620',
             'https://i.gkd.li/i/17611616',
             'https://i.gkd.li/i/14967631',
+            'https://i.gkd.li/i/35877584',
           ],
-        },
-        {
-          name: '关闭签到成功弹窗-星布谷地',
-          key: 10,
-          actionCdKey: 2,
-          matches: '@View - View > View + View > TextView[text*="签到成功"]',
-          snapshotUrls: ['https://i.gkd.li/i/35877584'],
         },
         {
           key: 3,
@@ -83,10 +80,8 @@ export default defineGkdApp({
           key: 8,
           actionCdKey: 1,
           actionDelay: 100,
-          matches: [
-            '[text!*="星穹铁道"][text*="签到"][text!*="提醒"][text!*="累计"]',
-            '@View TextView[text~="第\\\\d+天"] -2 Image[visibleToUser=true]',
-          ],
+          matches: '@View TextView[text~="第\\\\d+天"] -2 Image[visibleToUser=true]',
+          excludeMatches: ['[text*="星穹铁道"][text*="签到"]', '[text*="星布谷地"][text*="签到"]'],
           snapshotUrls: [
             'https://i.gkd.li/i/17601269',
             'https://i.gkd.li/i/17601338',
@@ -99,8 +94,12 @@ export default defineGkdApp({
           key: 9,
           actionCdKey: 1,
           actionDelay: 100,
-          matches: '[text*="已累计签到"] + View[childCount=5]',
+          matches: [
+            '[text*="星布谷地"][text*="签到"]',
+            '[text*="已累计签到"] +n View[childCount!=5] - View[childCount=5]',
+          ],
           snapshotUrls: ['https://i.gkd.li/i/35877422'],
+          excludeSnapshotUrls: ['https://i.gkd.li/i/35879758'],
         },
         {
           name: '轮空',
