@@ -38,6 +38,7 @@ export default defineGkdApp({
         {
           name: '关闭签到成功弹窗',
           key: 2,
+          actionCdKey: 2,
           matches: '@TextView - View > View + View > TextView[text*="签到成功"]',
           snapshotUrls: [
             'https://i.gkd.li/i/17601273',
@@ -46,6 +47,13 @@ export default defineGkdApp({
             'https://i.gkd.li/i/17611616',
             'https://i.gkd.li/i/14967631',
           ],
+        },
+        {
+          name: '关闭签到成功弹窗-星布谷地',
+          key: 10,
+          actionCdKey: 2,
+          matches: '@View - View > View + View > TextView[text*="签到成功"]',
+          snapshotUrls: ['https://i.gkd.li/i/35877584'],
         },
         {
           key: 3,
@@ -85,6 +93,14 @@ export default defineGkdApp({
             'https://i.gkd.li/i/17611619',
             'https://i.gkd.li/i/30355136',
           ],
+        },
+        {
+          name: '点击签到V2-星布谷地',
+          key: 9,
+          actionCdKey: 1,
+          actionDelay: 100,
+          matches: '[text*="已累计签到"] + View[childCount=5]',
+          snapshotUrls: ['https://i.gkd.li/i/35877422'],
         },
         {
           name: '轮空',
