@@ -15,5 +15,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 2,
+      name: '功能弹窗-删除传输记录',
+      enable: false,
+      activityIds: 'com.remote.app.ui.activity.ComposeMainActivity',
+      rules: [
+        {
+          matches: ['[text^="确定删除这条传输记录吗"]', '@View > [text="确定删除"]'],
+        },
+        {
+          matches: ['[text^="确定清空记录吗"]', '@View > [text="确定清空"]'],
+        },
+      ],
+    },
   ],
 });
